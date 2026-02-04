@@ -71,7 +71,9 @@ const Navbar = ({ setThem, theme }) => {
               </li>
             ))}
           </ul>
-
+          <div>
+            <p>Get Free Contact</p>
+          </div>
           {/* Mobile Icon */}
           <div className="md:hidden z-50">
             <button onClick={() => setIsOpen(!isOpen)}>
