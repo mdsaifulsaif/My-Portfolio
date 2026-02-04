@@ -71,9 +71,6 @@ const Navbar = ({ setThem, theme }) => {
               </li>
             ))}
           </ul>
-          {/* <div>
-            <button onClick={() => setThem(!theme)}>dark</button>
-          </div> */}
 
           {/* Mobile Icon */}
           <div className="md:hidden z-50">
