@@ -7,7 +7,7 @@ function HomeLayOut() {
   const [theme, setThem] = useState(true);
 
   return (
-    <div className={` ${theme ? "" : "dark"}  dark:bg-white `}>
+    <div className="">
       <Navbar setThem={setThem} theme={theme}></Navbar>
       <Outlet></Outlet>
       <Footer></Footer>

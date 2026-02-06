@@ -7,7 +7,7 @@ import logo from "../assets/Images/sitelogo1.png";
 
 const Navbar = ({ setThem, theme }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  // const [isScrolled, setIsScrolled] = useState(false);
 
   const navLinks = [
     { name: "Home", to: "/" },
@@ -21,27 +21,27 @@ const Navbar = ({ setThem, theme }) => {
   const handleLinkClick = () => setIsOpen(false);
 
   // Detect scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     if (window.scrollY > 30) {
+  //       setIsScrolled(true);
+  //     } else {
+  //       setIsScrolled(false);
+  //     }
+  //   };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
+
+  //  ${
+  //       isScrolled
+  //         ? "bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 shadow-lg"
+  //         : "bg-transparent"
+  //     }`
 
   return (
-    <nav
-      className={`w-full  fixed top-0 left-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 shadow-lg"
-          : "bg-transparent"
-      }`}
-    >
+    <nav className="w-full  fixed top-0 left-0 z-50 transition-all duration-300">
       <div className="md:w-6xl px-5 md:px-0  mx-auto  py-2 ">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -59,12 +59,12 @@ const Navbar = ({ setThem, theme }) => {
           </Link>
 
           {/* Desktop Nav */}
-          <ul className="hidden md:flex space-x-8">
+          <ul className="hidden md:flex bg-gray-700 space-x-8 px-4 rounded-l-3xl rounded-r-3xl py-2">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <NavLink
                   to={link.to}
-                  className="hover:text-blue-500 duration-300"
+                  className="hover:text-blue-500 text-white duration-300"
                 >
                   {link.name}
                 </NavLink>
@@ -72,7 +72,10 @@ const Navbar = ({ setThem, theme }) => {
             ))}
           </ul>
           <div>
-            <p>Get Free Contact</p>
+            <div className="flex items-center gap-5 bg-[#f0ba5d] px-3 py-1  rounded-l-3xl rounded-r-3xl">
+              <p className="text-white">Get Free Contact</p>
+              <span className="bg-white p-1 rounded-full">Go</span>
+            </div>
           </div>
           {/* Mobile Icon */}
           <div className="md:hidden z-50">

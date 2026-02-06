@@ -13,7 +13,7 @@ import Skills from "../Components/Skills";
 
 function Home() {
   return (
-    <div className=" md:px-10   ">
+    <div className="">
       <Hero></Hero>
       <AboutMe></AboutMe>
       <Education></Education>
