@@ -73,6 +73,9 @@ const Hero = () => {
       <div className="md:w-6xl mx-auto min-h-[90vh] relative ">
         {/* left content  */}
         <div className="md:w-2/3 absolute left-0 top-25 md:top-1/2  md:-translate-y-1/2 ">
+          <span className="px-3 py-2 text-white bg-gray-700 rounded-3xl">
+            Download Resume
+          </span>
           <h1 className="text-2xl text-white dark:text-gray-800 md:text-5xl font-bold leading-tight">
             Hello Mate
             <br />
@@ -97,8 +100,8 @@ const Hero = () => {
           className=" absolute border border-red-600 bottom-0 left-1/2 -translate-x-1/2  z-20 w-full md:w-[530px] h-auto rounded-xl"
         />
         {/* center shadow  */}
-        <div className=" shadow-2xl blur-3xl  opacity-30 rounded-full  shadow-amber-300 absolute left-1/2 -translate-x-1/2 bottom-0  w-[30vw] h-[30vw] bg-indigo-800 "></div>
-        <div className=" absolute left-0 bottom-0 w-full z-999 backdrop-blur-[3px] py-3 border-t-1 border-gray-600 ">
+        <div className=" shadow-2xl blur-3xl  opacity-30 rounded-full  shadow-amber-300 absolute left-1/2 -translate-x-1/2 bottom-0  w-[30vw] h-[30vw] bg-[#7127ae] "></div>
+        <div className=" absolute left-0 bottom-0 w-full z-100 backdrop-blur-[3px] py-3 border-t-1 border-gray-600 ">
           <div className="grid grid-cols-4 md:grid-cols-4">
             <div>
               <div className="text-white">

@@ -24,41 +24,35 @@ const AboutMe = () => {
       <div className="mt-16 mx-auto flex flex-col md:flex-row items-center gap-10">
         {/* Image with gradient border */}
         <div data-aos="fade-up" className="relative w-64 h-80">
-          <div className="absolute top-6 -left-6 p-[5px] w-full h-full bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 z-0">
-            <div className="w-full h-full bg-gray-800"></div>
-          </div>
-          <img
-            src={profileImage}
-            alt="About me"
-            className="relative bg-gray-800 z-10 w-full h-full object-cover rounded shadow-lg"
-          />
+          <h1 className="text-gray-800 text-4xl font-bold">
+            Crafting <br /> Digital Solutions <br /> with <br /> the MERN Stack
+          </h1>
         </div>
 
         {/* Text Content */}
         <div data-aos="fade-up" className="flex-1 ">
-          <h2
-            data-aos="fade-up"
-            className="text-3xl md:text-4xl font-bold mb-12"
-          >
-            {aboutData.title.split(" ")[0]}{" "}
-            <span className="bg-gradient-to-r from-purple-600 via-indigo-500 to-blue-500 bg-clip-text text-transparent">
-              {aboutData.title.split(" ")[1]}
-            </span>
+          <h2 className="text-xl mb-7 text-gray-800 font-semibold">
+            A passionate developer focused on turning complex problems into
+            elegant, high-performance web applications.
           </h2>
-          <p data-aos="fade-up" className="text-white/90  leading-relaxed mb-4">
-            {aboutData.description1}
+
+          <p className="text-gray-800">
+            Specializing in MongoDB, Express.js, React, and Node.js, I bridge
+            the gap between robust backend architecture and intuitive frontend
+            design. I thrive in fast-paced environments, constantly adapting to
+            new technologies to ensure every project is built with the latest
+            industry best practices. Let’s build something that makes an impact.
           </p>
-          <p className="text-white/80 leading-relaxed mb-6">
-            {aboutData.description2}
-          </p>
+
           <div className="flex gap-4">
             <Link
               to="/contact"
               href="#contact"
-              className="bg-gradient-to-r cursor-pointer from-purple-900 via-indigo-900 to-blue-900 z-0 text-white font-semibold px-6 py-2 rounded transition"
+              className=" bg-indigo-700  flex items-center justify-center  rounded-3xl  transition"
             >
               Hire Me
             </Link>
+
             <a
               href="https://drive.google.com/uc?export=download&id=1dmy01lxDJb3fSOuqVt8Ia1dpGducPZGO"
               download

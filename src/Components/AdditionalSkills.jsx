@@ -94,14 +94,16 @@ const AdditionalSkills = () => {
           <div
             data-aos="fade-right"
             key={index}
-            className="w-[140px] h-[140px] p-4 bg-gray-900 rounded-xl border border-blue-500 flex flex-col justify-center items-center text-center text-white shadow-md"
+            className="w-[50px] h-[50px] p-4  rounded-xl  flex flex-col justify-center items-center text-center text-white "
           >
             <div
-              className={`text-4xl p-4 rounded-full bg-gradient-to-br ${skill.color} text-black hover:rotate-6 transition-transform duration-300`}
+              className={`text-2xl p-1 rounded-full bg-gradient-to-br ${skill.color} text-black hover:rotate-6 transition-transform duration-300`}
             >
               {skill.icon}
             </div>
-            <p className="mt-3 text-sm font-medium">{skill.name}</p>
+            <p className="mt-3 text-[10px] text-gray-700 font-medium">
+              {skill.name}
+            </p>
           </div>
         ))}
       </div>
