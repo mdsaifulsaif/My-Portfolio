@@ -56,12 +56,15 @@
   font-size: 18px;
 }
 .bn .d {
-  background: #bcd6f3;
-  border-color: #bcd6f3;
-  color: #12151c;
+  background:
+    radial-gradient(110% 90% at 100% 0%, #3a2a92 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, #0c4f80 0%, transparent 60%),
+    #0d1121;
+  border-color: #262c45;
+  color: #f1f3f7;
 }
 .bn .d > div > p {
-  color: #28303f;
+  color: #b9c1d6;
 }
 .lay3 {
   display: grid;
@@ -205,90 +208,6 @@
 .role .no b {
   font-weight: 400;
 }
-.cmp {
-  position: relative;
-  height: 310px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #fff;
-}
-.cmp .wf,
-.cmp .re {
-  position: absolute;
-  inset: 0;
-}
-.cmp .wf {
-  background: #f3f5f8;
-}
-.cmp .re {
-  background: #fff;
-  clip-path: inset(0 0 0 var(--x));
-}
-.cmp .scr {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: max(100%, 620px);
-  max-width: none;
-  height: auto;
-  aspect-ratio: 1200/760;
-}
-.cmp i {
-  position: absolute;
-  border: 2px dashed #8b94a5;
-  border-radius: 7px;
-  display: grid;
-  place-items: center;
-  font-style: normal;
-  font-size: 14px;
-  color: #525866;
-  background: #fff;
-}
-.cmp .bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--x);
-  width: 3px;
-  margin-left: -1.5px;
-  padding: 0;
-  display: block;
-  inset-inline-end: auto;
-  background: #12151c;
-}
-.cmp .bar::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 38px;
-  height: 38px;
-  margin: -19px;
-  border-radius: 50%;
-  background: #12151c
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center/22px no-repeat;
-}
-.cmp input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-}
-.cmp:focus-within {
-  outline: 3px solid #12151c;
-  outline-offset: 3px;
-}
-.lb {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-  font-weight: 500;
-  font-size: 16px;
-}
 .msgs {
   display: grid;
   gap: 9px;
@@ -422,5 +341,379 @@
   .role li,
   .srv li {
     min-height: 0;
+  }
+}
+
+/* Design to code: a Figma frame, the TSX arrow and the finished page. */
+.d2s {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1.2fr);
+  height: 320px;
+}
+.fg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background:
+    radial-gradient(#ffffff1c 1px, transparent 1px) 0 0/14px 14px,
+    #1e1e1e;
+  border: 1px solid #ffffff14;
+}
+.fg .tag {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #c7cbd6;
+}
+.fg .tag i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: conic-gradient(#f24e1e 0 25%, #a259ff 0 50%, #1abcfe 0 75%, #0acf83 0);
+}
+.art {
+  position: relative;
+  width: min(176px, 80%);
+}
+.sz {
+  position: absolute;
+  left: 50%;
+  bottom: -30px;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #0d99ff;
+  color: #fff;
+  font: 500 11px/1.6 var(--font-mono), monospace;
+}
+
+/* The pricing card, shared by the design and the page. */
+.pc {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: #12151c;
+  font-size: 12px;
+  line-height: 1.3;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+.pc > * {
+  position: relative;
+  border-radius: 6px;
+  transition: box-shadow 0.3s;
+}
+.pc .bd {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #efeaff;
+  color: #5b3fd6;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.pc .bd.ghost {
+  background: #eef1f5;
+  color: #6b7280;
+}
+.pc .tt {
+  font-size: 16px;
+}
+.pc .pr {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pc .pr small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  letter-spacing: 0;
+}
+.pc .fl {
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  color: #3b4252;
+}
+.pc .fl span::before {
+  content: "✓ ";
+  color: #16a34a;
+  font-weight: 700;
+}
+.pc .ct {
+  display: block;
+  padding: 7px;
+  border-radius: 8px;
+  background: #12151c;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+}
+.pc.ft .ct {
+  background: linear-gradient(90deg, #6c4cf5, #3b82f6);
+}
+.pc.ft {
+  outline: 1.5px solid #8b7bff;
+}
+.br .pc {
+  box-shadow: 0 4px 14px rgb(18 21 28 / 0.08);
+}
+
+/* Selected layer: Figma selection box with handles on the design, a glow on the page. */
+.fg [data-m="on"]::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid #0d99ff;
+  pointer-events: none;
+  --h: linear-gradient(#fff, #fff);
+  --hb: linear-gradient(#0d99ff, #0d99ff);
+  background:
+    var(--h) 1.5px 1.5px/4px 4px no-repeat,
+    var(--h) calc(100% - 1.5px) 1.5px/4px 4px no-repeat,
+    var(--h) 1.5px calc(100% - 1.5px)/4px 4px no-repeat,
+    var(--h) calc(100% - 1.5px) calc(100% - 1.5px)/4px 4px no-repeat,
+    var(--hb) 0 0/7px 7px no-repeat,
+    var(--hb) 100% 0/7px 7px no-repeat,
+    var(--hb) 0 100%/7px 7px no-repeat,
+    var(--hb) 100% 100%/7px 7px no-repeat;
+  margin: -3px;
+}
+.br [data-m="on"] {
+  box-shadow:
+    0 0 0 2px #22d3ee,
+    0 0 18px #22d3ee99;
+}
+
+.arw {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.arw::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 12px;
+  top: 50%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #8b7bff 0 6px, transparent 6px 12px);
+  animation: flow 0.7s linear infinite;
+}
+.arw::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-left: 7px solid #8b7bff;
+  border-right: 0;
+}
+.arw span {
+  position: relative;
+  translate: 0 -20px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #1b2140;
+  border: 1px solid #3c4380;
+  color: #a5b4fc;
+  font: 600 11px var(--font-mono), monospace;
+}
+@keyframes flow {
+  to {
+    background-position: 12px 0;
+  }
+}
+
+.br {
+  justify-self: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f5f7fb;
+  transition:
+    width 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+    border-radius 0.5s;
+}
+.br[data-d="Phone"] {
+  width: 58%;
+  border-radius: 24px;
+}
+.bt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  background: #e6e9ef;
+  color: #525866;
+  font-size: 11px;
+}
+.bt .dots {
+  display: flex;
+  gap: 4px;
+}
+.bt .dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c4c8d0;
+}
+.bt .url {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fff;
+}
+.br[data-d="Phone"] .dots,
+.br[data-d="Phone"] .url {
+  display: none;
+}
+.br[data-d="Phone"] .dv {
+  margin: auto;
+}
+.dv {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: #d5d9e1;
+}
+.dv button {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #3b4252;
+  font: 500 11px var(--font-geist), var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.dv [aria-pressed="true"] {
+  background: #12151c;
+  color: #fff;
+}
+.pg {
+  flex: 1;
+  overflow: hidden;
+  padding: 16px 14px;
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.pg .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.br[data-d="Phone"] .cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+.br[data-d="Phone"] .ft {
+  order: -1;
+}
+
+.d2b {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ly {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ly button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1px solid #ffffff2e;
+  background: #ffffff10;
+  color: #dfe3ee;
+  font: 500 14px var(--font-geist), var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.ly button:hover {
+  background: #ffffff22;
+}
+.ly [aria-pressed="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: #12151c;
+}
+.d2c :focus-visible {
+  outline-color: #a5b4fc;
+}
+.ln {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #080b16;
+  border: 1px solid #262c45;
+  font: 13px/1.6 var(--font-mono), monospace;
+  color: #e5e7eb;
+}
+.ln span {
+  white-space: pre-wrap;
+}
+.ln .no {
+  margin-right: 12px;
+  color: #6b7488;
+}
+.ln .k {
+  color: #8fbdf0;
+}
+.ln .s {
+  color: #f3b48f;
+}
+@media (max-width: 680px) {
+  .d2s {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 300px 56px 300px;
+    height: auto;
+  }
+  .arw::before {
+    left: 50%;
+    right: auto;
+    top: 6px;
+    bottom: 14px;
+    width: 2px;
+    height: auto;
+    background: repeating-linear-gradient(#8b7bff 0 6px, transparent 6px 12px);
+    animation: none;
+  }
+  .arw::after {
+    right: auto;
+    left: calc(50% - 5px);
+    top: auto;
+    bottom: 6px;
+    border: 5px solid transparent;
+    border-top: 7px solid #8b7bff;
+    border-bottom: 0;
+  }
+  .arw span {
+    translate: 34px 0;
+  }
+  .br[data-d="Phone"] {
+    width: 72%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arw::before {
+    animation: none;
   }
 }

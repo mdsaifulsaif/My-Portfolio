@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { AssistantDemo } from "@/components/services/AssistantDemo";
-import { CompareDemo } from "@/components/services/CompareDemo";
+import { DesignCodeDemo } from "@/components/services/DesignCodeDemo";
 import { RoleDemo } from "@/components/services/RoleDemo";
 import { StoreDemo } from "@/components/services/StoreDemo";
 import { CheckIcon } from "@/components/icons";
@@ -82,9 +82,9 @@ export function Services() {
           <li className="d">
             <Intro
               title="Design to code"
-              text="Your Figma design becomes responsive React pages in TypeScript."
+              text="Your Figma layers become typed React components that fit every screen."
             />
-            <CompareDemo />
+            <DesignCodeDemo />
           </li>
           <li className="b">
             <Intro
