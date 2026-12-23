@@ -171,41 +171,66 @@ nav a:hover {
 #play:hover {
   background: #2a303d;
 }
+/* Video and code sit in one window, split by a thin line. */
 .two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  outline: 1px solid #2a303d;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+/* Fill the window's full height when the code side is the taller one. */
+.two #vid {
+  height: 100%;
 }
 #vid {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1120/940;
-  border-radius: 10px;
   background: #a83a14;
   object-fit: cover;
 }
 .ed {
   background: #0f131b;
-  border-radius: 10px;
+  border-left: 1px solid #2a303d;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-.ed > div {
+.ed .tb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   height: 42px;
   flex: none;
-  background: #262c39;
+  background: #1a1f2a;
+  border-bottom: 1px solid #2a303d;
   padding: 0 18px;
   font:
     500 15px/42px var(--font-geist),
     var(--font-inter),
     sans-serif;
-  color: #c3c9d6;
+  color: #e3e7ef;
+}
+.ed .fi {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #3178c6;
+  color: #fff;
+  font: 700 10px/16px var(--font-mono), monospace;
+}
+.ed .tb em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 13px;
+  color: #7c8598;
 }
 .ed pre {
   margin: 0;
-  padding: 22px 18px;
+  padding: 18px 18px 14px;
+  counter-reset: ln;
   font:
     clamp(11.2px, 1.28vw, 16.5px)/1.95 var(--font-mono),
     Consolas,
@@ -217,6 +242,59 @@ nav a:hover {
   padding: 0 18px;
   min-height: 1.95em;
   white-space: pre;
+}
+.ed pre div::before {
+  counter-increment: ln;
+  content: counter(ln);
+  display: inline-block;
+  width: 1.4em;
+  margin-right: 1.1em;
+  text-align: right;
+  color: #485064;
+}
+.ed .hl::before {
+  color: #b5d3f2;
+}
+/* Output: one line per step, printed when the video reaches it. */
+.out {
+  margin-top: auto;
+  min-height: calc(4 * 1.75em + 34px);
+  padding: 8px 18px 12px;
+  border-top: 1px solid #2a303d;
+  background: #0b0e14;
+  font:
+    clamp(11px, 1.1vw, 13.5px)/1.75 var(--font-mono),
+    Consolas,
+    monospace;
+  color: #9aa3b5;
+}
+.out .oh {
+  margin-bottom: 4px;
+  font:
+    600 11px/22px var(--font-geist),
+    var(--font-inter),
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7488;
+}
+.out .ol::before {
+  content: "› ";
+  color: #485064;
+}
+.out .ol:last-child:not(.wait) {
+  color: #a8d8a0;
+  animation: logIn 0.35s ease-out;
+}
+.out .wait {
+  color: #5b6477;
+  font-style: italic;
+}
+@keyframes logIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .ed .hl {
   background: #26426b;
@@ -293,6 +371,10 @@ nav a:hover {
   .two {
     grid-template-columns: minmax(0, 1fr);
   }
+  .ed {
+    border-left: 0;
+    border-top: 1px solid #2a303d;
+  }
   .ed pre {
     font-size: clamp(11.2px, 2.4vw, 16px);
     min-height: 0;
@@ -308,5 +390,10 @@ nav a:hover {
   }
   .top p {
     min-height: 3.1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .out .ol:last-child:not(.wait) {
+    animation: none;
   }
 }

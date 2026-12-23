@@ -6,24 +6,27 @@ import { useInView, usePlaying } from "@/lib/hooks";
 
 const TOTAL_SECONDS = scenes.length * SCENE_SECONDS;
 
-type Frame = { scene: number; typed: number; lines: number[] };
+type Frame = { scene: number; typed: number; lines: number[]; logs: number };
 
 /** What the code panel shows when the video is at `time` seconds. */
 function frameAt(time: number): Frame {
   const scene = Math.min(scenes.length - 1, Math.floor(time / SCENE_SECONDS));
   const seconds = time - scene * SCENE_SECONDS;
-  const { code, highlights } = scenes[scene];
-  const progress = Math.max(0, Math.min(1, (seconds - 0.2) / 2));
+  const { code, highlights, typing = [0.15, 1.35] } = scenes[scene];
+  const [from, to] = typing;
+  const progress = Math.max(0, Math.min(1, (seconds - from) / (to - from)));
   const typed = Math.floor(progress * code.length);
-  const lines =
-    typed < code.length
-      ? []
-      : (highlights.filter((h) => h.at <= seconds).at(-1)?.lines ?? []);
-  return { scene, typed, lines };
+  const done = highlights.filter((h) => h.at <= seconds);
+  const lines = typed < code.length ? [] : (done.at(-1)?.lines ?? []);
+  const logs = typed < code.length ? 0 : done.filter((h) => h.log).length;
+  return { scene, typed, lines, logs };
 }
 
 const sameFrame = (a: Frame, b: Frame) =>
-  a.scene === b.scene && a.typed === b.typed && a.lines.join() === b.lines.join();
+  a.scene === b.scene &&
+  a.typed === b.typed &&
+  a.logs === b.logs &&
+  a.lines.join() === b.lines.join();
 
 const TOKEN =
   /('[^']*')|\b(function|return|const|await|async|if)\b|(\b(?:create|reduce|book|emit|add|updateLimit|clear|notify|readMessage|findClient|isSpam|save|updateUnreadCount|find|sort|limit|populate)\b(?=\())/g;
@@ -46,13 +49,18 @@ function CodeLine({ text }: { text: string }) {
 }
 
 function CodePanel({ frame }: { frame: Frame }) {
-  const { code, file } = scenes[frame.scene];
+  const { code, file, highlights } = scenes[frame.scene];
   const typing = frame.typed < code.length;
   const lines = code.split("\n");
+  const logs = highlights.flatMap((h) => (h.log ? [h.log] : [])).slice(0, frame.logs);
 
   return (
     <div className="ed" aria-hidden="true">
-      <div>{file}</div>
+      <div className="tb">
+        <span className="fi">TS</span>
+        {file}
+        <em>{typing ? "typing…" : "TypeScript"}</em>
+      </div>
       <pre>
         {lines.map((line, i) => {
           const start = lines.slice(0, i).reduce((sum, l) => sum + l.length + 1, 0);
@@ -66,6 +74,15 @@ function CodePanel({ frame }: { frame: Frame }) {
           );
         })}
       </pre>
+      <div className="out">
+        <div className="oh">Output</div>
+        {logs.map((log) => (
+          <div key={log} className="ol">
+            {log}
+          </div>
+        ))}
+        {logs.length === 0 && <div className="ol wait">waiting for the request…</div>}
+      </div>
     </div>
   );
 }
