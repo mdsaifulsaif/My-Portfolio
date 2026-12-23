@@ -11,8 +11,11 @@ const STAGE_WIDTH = 600;
 const TALK = 0;
 const BUILD = 2;
 const LAUNCH = steps.length - 1;
+const TALK_MS = 3500; // Short: the reader has only just scrolled here.
 const STEP_MS = 4800;
 const LAUNCH_MS = 7500; // Long enough to read the whole checklist.
+const stepMs = (step: number) =>
+  step === TALK ? TALK_MS : step === LAUNCH ? LAUNCH_MS : STEP_MS;
 const COUNT_DELAY_MS = 750;
 const COUNT_MS = 2000;
 
@@ -42,8 +45,11 @@ export function Process() {
   const frame = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(TALK);
-  const inView = useInView(root, 0.35);
-  const { playing, reduced, toggle, stop } = usePlaying();
+  // Start once a fifth is on screen, so it also plays when the reader stops scrolling early.
+  const inView = useInView(root, 0.2);
+  const { playing, reduced, toggle } = usePlaying();
+  // Time left on a step that was paused, so scrolling away and back resumes it instead of starting over.
+  const paused = useRef<{ step: number; left: number } | null>(null);
   const { elapsed, restart } = useCountClock(reduced);
   const step = steps[current];
 
@@ -69,11 +75,14 @@ export function Process() {
 
   useEffect(() => {
     if (!playing || !inView) return;
-    const timer = setTimeout(
-      () => goTo((current + 1) % steps.length),
-      current === LAUNCH ? LAUNCH_MS : STEP_MS,
-    );
-    return () => clearTimeout(timer);
+    const saved = paused.current;
+    const wait = saved?.step === current ? Math.max(saved.left, 600) : stepMs(current);
+    const started = performance.now();
+    const timer = setTimeout(() => goTo((current + 1) % steps.length), wait);
+    return () => {
+      clearTimeout(timer);
+      paused.current = { step: current, left: wait - (performance.now() - started) };
+    };
   }, [playing, inView, current, goTo]);
 
   return (
@@ -85,7 +94,7 @@ export function Process() {
             className={i < current ? "past" : undefined}
             aria-current={i === current ? "step" : undefined}
             onClick={() => {
-              stop();
+              paused.current = null;
               goTo(i);
             }}
           >
