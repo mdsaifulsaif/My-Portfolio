@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { AssistantDemo } from "@/components/services/AssistantDemo";
-import { DesignCodeDemo } from "@/components/services/DesignCodeDemo";
+import { AiBuildDemo } from "@/components/services/AiBuildDemo";
 import { RoleDemo } from "@/components/services/RoleDemo";
 import { StoreDemo } from "@/components/services/StoreDemo";
 import { CheckIcon } from "@/components/icons";
@@ -43,7 +43,10 @@ export function Services() {
     <section className="band" id="services">
       <div className="in">
         <h2>What I can build for you</h2>
-        <p>Try the small demos. They use sample data.</p>
+        <p>
+          I build with AI tools every day and check every line myself. Try the small demos;
+          they use sample data.
+        </p>
         <ul className="bn">
           <li className="a">
             <Intro
@@ -81,10 +84,10 @@ export function Services() {
           </li>
           <li className="d">
             <Intro
-              title="Design to code"
-              text="Your Figma layers become typed React components that fit every screen."
+              title="Built with AI, checked by me"
+              text="AI writes the first draft fast. I review, test and ship it, so you get the speed without the bugs."
             />
-            <DesignCodeDemo />
+            <AiBuildDemo />
           </li>
           <li className="b">
             <Intro
