@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light dark;
+  --y: #b5d3f2;
+  --k: #12151c;
+  --b: #2a69b0;
+  --bg: light-dark(#fff, #12151c);
+  --ink: light-dark(#12151c, #f1f3f7);
+  --mut: light-dark(#525866, #aab1bf);
+  --line: light-dark(#d9dde4, #303541);
+  --soft: light-dark(#f3f4f6, #1a1e27);
+  --link: light-dark(#2a69b0, #9dbdff);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 24px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.55 var(--font-geist),
+    var(--font-inter),
+    "Segoe UI",
+    sans-serif;
+  overflow-x: clip;
+}
+.band {
+  padding: clamp(56px, 8vw, 112px) max(5vw, 16px);
+}
+.in {
+  max-width: 1240px;
+  margin: auto;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2 {
+  font-weight: 580;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(33px, 5vw, 60px);
+}
+h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  max-width: 19ch;
+}
+h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font:
+    500 16px var(--font-geist),
+    var(--font-inter),
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.o {
+  background: none;
+  color: var(--ink);
+}
+.btn:hover {
+  background: var(--b);
+  border-color: var(--b);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--b);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+b,
+strong {
+  font-weight: 500;
+}
+[hidden] {
+  display: none !important;
+}

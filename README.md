@@ -1,12 +1,48 @@
-# React + Vite
+# Md. Saiful portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js (App Router), React and TypeScript. Plain CSS, no UI library.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Needs Node.js 20.9 or newer.
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+For production:
+
+```bash
+npm run build
+npm start
+```
+
+## What to edit
+
+| To change                          | File                             |
+| ---------------------------------- | -------------------------------- |
+| Name, email, resume, page title    | `data/site.ts`                   |
+| Projects page and large home cards | `data/projects.ts`               |
+| Jobs and dates                     | `data/jobs.ts`                   |
+| Tools and what they are used for   | `data/tools.ts`                  |
+| Questions and answers              | `data/faq.ts`, `data/answers.ts` |
+| Project steps                      | `data/process.ts`                |
+| Code beside the video              | `data/scenes.ts`                 |
+| Colours                            | `styles/base.css` (`:root`)      |
+| Resume, video, images, logos       | `public/`                        |
+
+The site follows the visitor's light or dark setting.
+
+## Folders
+
+- `app/` pages: `/` and `/projects`
+- `components/` one file per section, with demos in `services/` and `process/`
+- `styles/` one CSS file per section, loaded in order in `app/layout.tsx`
+- `lib/` shared hooks
+
+The product screens in `public/images` and `public/demo.mp4` are illustrations with
+sample data. Replace them with real screenshots under the same file names.
+
+Tool logos come from Devicon and Simple Icons and belong to their owners. The fonts
+Geist, Inter and JetBrains Mono are under the SIL Open Font License.

@@ -1,0 +1,127 @@
+#projects-view {
+  padding: 0 max(5vw, 16px) clamp(56px, 8vw, 112px);
+}
+#projects-view h1 {
+  margin-top: clamp(24px, 4vw, 56px);
+}
+#projects-view .in > p {
+  margin-top: 14px;
+  font-size: 18px;
+  color: var(--mut);
+}
+.fil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(24px, 3vw, 36px) 0;
+}
+.fil button {
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font:
+    500 16px var(--font-geist),
+    var(--font-inter),
+    sans-serif;
+  cursor: pointer;
+}
+.fil button:hover {
+  border-color: var(--ink);
+}
+.fil [aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+#plist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+#plist li {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.th {
+  height: 236px;
+  background: var(--c);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.th img.sh {
+  position: absolute;
+  left: 26px;
+  top: 28px;
+  width: 128%;
+  max-width: none;
+  border-radius: 9px;
+  box-shadow: 0 12px 30px #0004;
+}
+.th .mk {
+  object-fit: contain;
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  background: #fff;
+  padding: 20px;
+}
+.th b {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  padding: 0 24px;
+  text-align: center;
+  line-height: 1.1;
+}
+.pi {
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pi h2 {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+.pi small {
+  font-size: 15px;
+  color: var(--mut);
+  margin-top: 4px;
+}
+.pi p {
+  margin: 10px 0 14px;
+  color: var(--mut);
+  font-size: 16px;
+}
+.pi a,
+.pi i {
+  margin-top: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  align-self: flex-start;
+}
+.pi a {
+  color: var(--link);
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  #plist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #plist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

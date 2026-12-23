@@ -1,0 +1,122 @@
+.steps {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: -68px;
+}
+.steps li {
+  flex: 1;
+  min-height: calc(286px + var(--u) * 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 20px 22px;
+  border-radius: 16px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.steps h3 {
+  font-size: 22px;
+  line-height: 1.18;
+  margin: 18px 0 5px;
+}
+.steps b a {
+  color: var(--link);
+}
+.steps p {
+  color: var(--mut);
+  font-size: 16px;
+  line-height: 1.45;
+  margin-top: 10px;
+}
+.steps time {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 15px;
+  color: var(--mut);
+}
+.lg {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template: 100%/100%;
+  overflow: hidden;
+}
+.lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 11px;
+}
+.lg.full img {
+  padding: 3px;
+}
+.lg.ph0 {
+  border: 0;
+}
+.lg.ph0 img {
+  object-fit: cover;
+  object-position: 50% 0;
+  padding: 0;
+  background: #b5d3f2;
+}
+.steps .now {
+  background: var(--b);
+  border-color: var(--b);
+  color: #fff;
+}
+.steps .now p {
+  color: #fff;
+}
+.steps .now h3 {
+  font-size: 27px;
+}
+.steps .now .btn {
+  margin-top: auto;
+  background: #fff;
+  border-color: #fff;
+  color: #12151c;
+}
+.steps .now .btn:hover {
+  background: #12151c;
+  border-color: #12151c;
+  color: #fff;
+}
+.steps .now :focus-visible {
+  outline-color: #fff;
+}
+@media (max-width: 1000px) {
+  .steps {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 28px;
+  }
+  .steps li {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 18px;
+  }
+  .steps li > * {
+    grid-column: 2;
+  }
+  .steps .lg {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+  }
+  .steps h3 {
+    margin-top: 0;
+  }
+  .steps time {
+    padding-top: 8px;
+  }
+  .steps .now .btn {
+    margin-top: 18px;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,66 @@
+#contact {
+  background: var(--b);
+  color: #fff;
+}
+#contact .btn {
+  background: #fff;
+  border-color: #fff;
+  color: var(--k);
+}
+#contact :focus-visible {
+  outline-color: #fff;
+}
+#contact h2 {
+  font-size: clamp(34px, 6vw, 76px);
+  max-width: 15ch;
+}
+.mail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.mail a {
+  font-size: clamp(21px, 3vw, 34px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+footer {
+  background: var(--k);
+  color: #f1f3f7;
+  padding: 28px max(5vw, 16px);
+}
+footer .in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  justify-content: space-between;
+  align-items: center;
+}
+footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+footer .fs {
+  display: flex;
+  align-items: center;
+  gap: 4px 20px;
+}
+footer .si {
+  justify-content: center;
+  min-width: 44px;
+  margin: 0 -12px;
+  opacity: 0.85;
+}
+footer .si:hover,
+footer .si:focus-visible {
+  opacity: 1;
+}
+/* Keep the links clear of the floating "Ask about my work" button. */
+@media (min-width: 601px) {
+  footer {
+    padding-right: max(5vw, 260px);
+  }
+}

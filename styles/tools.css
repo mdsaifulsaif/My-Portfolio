@@ -1,0 +1,169 @@
+#stack {
+  background: var(--b);
+  color: #fff;
+}
+#stack :focus-visible {
+  outline-color: #fff;
+}
+#stack .in > p {
+  margin-top: 14px;
+  font-size: 18px;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.pick button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid #ffffff8c;
+  border-radius: 7px;
+  background: none;
+  color: #fff;
+  font:
+    500 17px var(--font-geist),
+    var(--font-inter),
+    sans-serif;
+  cursor: pointer;
+}
+.pick button:hover {
+  border-color: #fff;
+}
+.pick [aria-pressed="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: #12151c;
+}
+#auto {
+  margin-left: auto;
+}
+#map {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-top: 18px;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 18px;
+  background: #1d5290;
+}
+#wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#wires path {
+  fill: none;
+  stroke: #cfe2f8;
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+  animation: flow 1.1s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.side b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 212px);
+  min-height: 52px;
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #12151c;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.2;
+  opacity: 0.55;
+  transition: opacity 0.35s;
+}
+.side img,
+.side svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  position: static;
+}
+#ls b {
+  align-self: flex-end;
+  margin-right: var(--o);
+}
+#rs b {
+  margin-left: var(--o);
+}
+.side b.on {
+  opacity: 1;
+}
+#hub {
+  position: relative;
+  background: #12151c;
+  border-radius: 18px;
+  padding: 30px 26px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+#hub h3 {
+  font-size: 32px;
+  line-height: 1.08;
+}
+#hub p {
+  margin-top: 14px;
+  color: #d5dbe6;
+}
+#hub span {
+  margin-top: auto;
+  padding-top: 22px;
+  font-weight: 500;
+  color: #b5d3f2;
+}
+@media (max-width: 900px) {
+  #map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  #wires {
+    display: none;
+  }
+  #hub {
+    order: -1;
+    min-height: 220px;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #ls b,
+  #rs b {
+    margin: 0;
+    width: 100%;
+    align-self: stretch;
+    font-size: 14px;
+    min-height: 84px;
+    padding: 8px 4px;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+  }
+  #auto {
+    margin-left: 0;
+  }
+}

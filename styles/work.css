@@ -1,0 +1,116 @@
+#work .in > p {
+  margin-top: 14px;
+  font-size: 18px;
+  color: var(--mut);
+}
+.deck {
+  margin-top: clamp(28px, 4vw, 52px);
+  display: grid;
+  gap: 28px;
+}
+.pj {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+}
+.pj .t {
+  padding: clamp(24px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+}
+.pj h3 {
+  font-size: clamp(32px, 3.6vw, 50px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.pj .t > p {
+  margin-top: 14px;
+  font-size: 18px;
+}
+.pj dl {
+  margin: 26px 0;
+  display: grid;
+  gap: 14px;
+}
+.pj dl div {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.pj dt {
+  font-weight: 540;
+}
+.pj dd {
+  color: var(--mut);
+  font-size: 16px;
+}
+.pj .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.pj small {
+  margin-top: auto;
+  font-size: 16px;
+  color: var(--mut);
+}
+.pic {
+  position: relative;
+  background: var(--c);
+  min-height: 540px;
+  overflow: hidden;
+}
+.pic .a {
+  position: absolute;
+  left: 9%;
+  top: 11%;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px #0005;
+}
+.pic .z {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  width: 56%;
+  border-radius: 12px;
+  border: 6px solid #fff;
+  box-shadow: 0 14px 40px #0006;
+  background: var(--i) var(--p) / var(--s) no-repeat;
+  aspect-ratio: var(--r);
+}
+@media (min-width: 960px) and (min-height: 720px) {
+  .pj {
+    position: sticky;
+    top: calc(24px + var(--n) * 14px);
+  }
+}
+@media (max-width: 959px) {
+  .pj {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pic {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16/11;
+  }
+  .pj dl {
+    margin: 20px 0;
+  }
+}
+.all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.all p {
+  font-size: 20px;
+}
