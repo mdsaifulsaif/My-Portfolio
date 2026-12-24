@@ -11,6 +11,7 @@ import "@/styles/base.css";
 import "@/styles/hero.css";
 import "@/styles/projects-page.css";
 import "@/styles/work.css";
+import "@/styles/skills.css";
 import "@/styles/faq.css";
 import "@/styles/services.css";
 import "@/styles/tools.css";

@@ -1,0 +1,38 @@
+#skills {
+  background: var(--b);
+  color: #fff;
+}
+#skills :focus-visible {
+  outline-color: #fff;
+}
+.lay {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 56px) 40px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.lay > div {
+  border-top: 2px solid #fff;
+  padding-top: 18px;
+}
+.lay h3 {
+  font-size: 18px;
+}
+.lay ul {
+  font-size: clamp(23px, 2.5vw, 31px);
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 12px 0 14px;
+}
+@media (max-width: 900px) {
+  .lay {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+}
+@media (max-width: 460px) {
+  .lay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
